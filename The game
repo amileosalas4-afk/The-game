@@ -1,0 +1,101 @@
+import SwiftUI
+
+struct HomeScreenView: View {
+    var body: some View {
+        ZStack {
+            // Background
+            Color.black
+                .ignoresSafeArea()
+            
+            VStack {
+                // Top row (apps)
+                HStack(spacing: 20) {
+                    AppIcon(name: "gearshape.fill", label: "Settings")
+                    AppIcon(name: "brain.head.profile", label: "AI")
+                    
+                    Spacer()
+                }
+                .padding(.horizontal)
+                .padding(.top, 20)
+                
+                Spacer()
+                
+                // Glitch image (placeholder)
+                Image("glitch_red") // add your asset here
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 300)
+                    .clipped()
+                
+                Spacer()
+                
+                // Dock
+                DockView()
+            }
+        }
+    }
+}
+
+struct AppIcon: View {
+    var name: String
+    var label: String
+    
+    var body: some View {
+        VStack(spacing: 6) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(Color(.systemGray5))
+                    .frame(width: 65, height: 65)
+                
+                Image(systemName: name)
+                    .font(.system(size: 28))
+                    .foregroundColor(.black)
+            }
+            
+            Text(label)
+                .foregroundColor(.white)
+                .font(.caption)
+        }
+    }
+}
+
+struct DockView: View {
+    var body: some View {
+        HStack(spacing: 25) {
+            DockIcon(image: "spotify")
+            DockIcon(systemName: "safari")
+            DockIcon(systemName: "square.grid.2x2.fill")
+            DockIcon(image: "netflix")
+            DockIcon(image: "photos")
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, 20)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 30))
+        .padding(.bottom, 20)
+    }
+}
+
+struct DockIcon: View {
+    var image: String? = nil
+    var systemName: String? = nil
+    
+    var body: some View {
+        Group {
+            if let image = image {
+                Image(image)
+                    .resizable()
+                    .scaledToFit()
+            } else if let systemName = systemName {
+                Image(systemName: systemName)
+                    .font(.system(size: 24))
+                    .foregroundColor(.white)
+            }
+        }
+        .frame(width: 30, height: 30)
+    }
+}
+
+#Preview {
+    HomeScreenView()
+}
